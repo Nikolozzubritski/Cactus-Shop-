@@ -1,0 +1,224 @@
+
+@use "variables" as *;
+
+// Mixin 1
+@mixin flex-center($justify: center, $align: center) {
+    display: flex;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+// Mixin 2
+@mixin button-style($type: primary) {
+
+    @if $type == primary {
+        background-color: $color-green;
+        color: $color-white;
+    } @else {
+        background-color: $color-dark;
+        color: $color-white;
+    }
+
+    border: none;
+    border-radius: 30px;
+    padding: 11px 22px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+
+    &:hover {
+        background-color: $color-green-dark;
+        transform: translateY(-2px);
+    }
+}
+
+// Placeholder
+%section-title {
+    margin-bottom: $space-medium;
+    color: $color-text;
+    text-align: center;
+    font-size: 24px;
+}
+
+// General
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: $color-light;
+    font-family: $font-main;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+// Header
+.header {
+    background: $color-dark;
+    color: $color-white;
+
+    .header-content {
+        min-height: 54px;
+        @include flex-center(space-between);
+    }
+
+    .logo {
+        color: $color-white;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .navigation {
+        display: flex;
+        gap: 24px;
+
+        a {
+            color: $color-white;
+            font-size: 13px;
+            text-decoration: none;
+
+            &:hover {
+                color: #a5d6a7;
+            }
+        }
+    }
+}
+
+// Hero
+.hero {
+    background: $color-light;
+
+    .hero-content {
+        min-height: 250px;
+        @include flex-center(space-between);
+        gap: $space-large;
+    }
+
+    .hero-text {
+        max-width: 650px;
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 36px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: $color-muted;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    }
+
+    .hero-picture {
+        font-size: 76px;
+    }
+}
+
+// Buttons
+.button {
+    @include button-style(primary);
+    display: inline-block;
+    font-size: 13px;
+}
+
+// Products
+.products-section {
+    padding: 35px 0 30px;
+
+    h2 {
+        font-size: 28px;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+    }
+}
+
+.product-card {
+    padding: 15px;
+    background: $color-light;
+    border-radius: $border-radius;
+
+    .product-picture {
+        height: 140px;
+        font-size: 12px;
+        margin-bottom: 12px;
+        background: $color-white;
+        border-radius: 8px;
+
+        @include flex-center();
+
+        font-size: 50px;
+    }
+
+    h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+    }
+
+    p {
+        min-height: 34px;
+        margin: 0 0 10px;
+        color: $color-muted;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    strong {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 18px;
+    }
+
+    .button-full {
+        @include button-style(primary);
+        width: 100%;
+        padding: 9px;
+        font-size: 13px;
+    }
+}
+
+// About
+.about-section {
+    padding: 25px 0 35px;
+    background: $color-light;
+    text-align: center;
+
+    h2 {
+        @extend %section-title;
+        margin-bottom: 12px;
+    }
+
+    p {
+        max-width: 720px;
+        margin: 0 auto;
+        color: $color-muted;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+// Footer
+.footer {
+    padding: 15px;
+    background: $color-dark;
+    color: $color-white;
+    text-align: center;
+
+    p {
+        margin: 0;
+        font-size: 12px;
+    }
+}
+
